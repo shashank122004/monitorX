@@ -1,9 +1,12 @@
+from unittest import result
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from agent.host_metrics import get_host_metrics
 from agent.docker_metrics import get_container_metrics
 from agent.volume_metrics import get_volume_metrics
+from agent.server_health import get_server_health
 
 app = FastAPI()
 
@@ -41,4 +44,11 @@ def metrics():
 def health():
     return {
         "status": "healthy"
+    }
+
+@app.get("/esp8266")
+def esp8266():
+    return {
+        "status" : get_server_health(),
+        "cpu_health": get_host_metrics()["cpu_percent"]
     }
